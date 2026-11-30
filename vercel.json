@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/((?!google[0-9a-f]+\\.html).*)",
+      "has": [{ "type": "host", "value": "powerplus-web.vercel.app" }],
+      "destination": "https://www.powerplusesp.com/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
