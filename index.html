@@ -578,114 +578,94 @@ footer.main{background:var(--band);color:var(--on-band);padding-block:80px 40px;
 <main>
 <div id="home">
   <style>
-    .hs{position:relative;background:#081019;color:#eef1f3;margin-top:calc(var(--hh,0px) * -1);padding:0}
-    .js .hs{height:720vh}
+    /* Portada: vídeo que avanza con el scroll. Sin JS, con movimiento reducido o conexión lenta queda la imagen fija con el titular. */
+    .hs{--hsx:max(var(--gut,24px),calc((100% - var(--max))/2 + var(--gut,24px)));position:relative;background:#081019;color:#eef1f3;margin-top:calc(var(--hh,0px) * -1);padding:0}
+    .hsv .hs{height:200vh;height:200svh}
     .hs-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
-    .js .hs-pin{position:sticky;top:0}
-    .hs-l{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
-    .hs-l:first-child{opacity:1}
-    .hs-l picture,.hs-l img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-    .hs-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,16,25,.86) 0%,rgba(8,16,25,.55) 34%,rgba(8,16,25,0) 62%),linear-gradient(0deg,rgba(8,16,25,.5) 0%,rgba(8,16,25,0) 30%)}
-    .hs-c{position:absolute;left:var(--gut,24px);top:54%;width:min(520px,42vw);transform:translateY(-44%);opacity:0;pointer-events:none;transition:opacity .18s linear,transform .18s linear}
-    .hs-c.on{opacity:1;transform:translateY(-50%);pointer-events:auto;transition:opacity .5s var(--ease) .15s,transform .7s var(--ease) .15s}
-    .hs-k{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#ff8a4c;margin:0 0 16px}
-    .hs-k b{font-family:var(--font-display);font-size:15px;letter-spacing:0;color:#eef1f3;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px}
-    .hs-c h1,.hs-c h2{font-size:clamp(38px,min(4.4vw,7.4vh),66px);line-height:.95;letter-spacing:-.035em;margin:0 0 18px;color:#fff}
+    .hsv .hs-pin{position:sticky;top:0}
+    .hs-pin picture,.hs-v{position:absolute;left:0;top:var(--hh,0px);width:100%;height:calc(100% - var(--hh,0px));display:block;object-fit:cover}
+    .hs-pin picture img{width:100%;height:100%;display:block;object-fit:cover}
+    .hs-v{opacity:0;transition:opacity .35s linear;pointer-events:none}
+    .hs-v.on{opacity:1}
+    .hs-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,16,25,.88) 0%,rgba(8,16,25,.6) 32%,rgba(8,16,25,0) 60%),linear-gradient(0deg,rgba(8,16,25,.5) 0%,rgba(8,16,25,0) 30%)}
+    .hs-c{position:absolute;left:var(--hsx);top:54%;width:min(520px,42vw);transform:translateY(-50%)}
+    .hsv .hs-shade,.hsv .hs-c{opacity:0;transition:opacity .45s var(--ease)}
+    .hsv .hs-c{visibility:hidden;transform:translateY(-46%);transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s .45s}
+    .hsv .hs.fin .hs-shade,.hsv .hs.fin .hs-c{opacity:1}
+    .hsv .hs.fin .hs-c{visibility:visible;transform:translateY(-50%);transition-delay:0s}
+    .hs-k{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#ff8a4c;margin:0 0 16px}
+    .hs-c h1{font-size:clamp(38px,min(4.4vw,7.4vh),66px);line-height:.95;letter-spacing:-.035em;margin:0 0 18px;color:#fff}
     .hs-c h1 i{font-style:normal;color:#e8541c}
-    .hs-c p{font-size:clamp(16px,1.3vw,19px);line-height:1.45;color:#c4cdd5;max-width:36ch;margin:0 0 22px}
-    .hs-cta{display:flex;flex-wrap:wrap;gap:12px}
-    .hs .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
-    .hs-urg{font-size:14px!important;margin-top:18px!important}
-    .hs-urg a{color:#ff8a4c;font-weight:600}
-    .hs-go{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px}
+    .hs-c p.hs-lead{font-size:clamp(16px,1.3vw,19px);line-height:1.45;color:#c4cdd5;max-width:36ch;margin:0 0 18px}
     .hs-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 24px;font-size:15px;color:#eef1f3}
     .hs-facts b{color:#ff8a4c;font-family:var(--font-display)}
-    .hs-bar{position:absolute;right:clamp(16px,3vw,44px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column-reverse;gap:14px;font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.45)}
-    .hs-bar span{display:flex;align-items:center;justify-content:flex-end;gap:10px;transition:color .3s}
-    .hs-bar span::after{content:"";width:18px;height:2px;border-radius:2px;background:currentColor;transition:width .3s}
-    .hs-bar span.on{color:#fff}
-    .hs-bar span.on::after{width:36px;background:#e8541c}
-    .hs-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);transition:opacity .4s}
-    .hs-hint i{width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:hsdrop 1.6s infinite}
+    .hs-cta{display:flex;flex-wrap:wrap;gap:12px}
+    .hs .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+    .hs-urg{font-size:14px;color:#c4cdd5;margin:18px 0 0}
+    .hs-urg a{color:#ff8a4c;font-weight:600}
+    .hs-stops{list-style:none;margin:0;padding:0;display:none}
+    .hsv .hs-stops{display:block}
+    .hs-stops li{position:absolute;left:var(--hsx);bottom:clamp(64px,11vh,112px);max-width:min(380px,calc(100% - 2*var(--gut,24px)));padding:16px 20px;border-radius:16px;background:rgba(8,16,25,.78);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .28s linear,transform .45s var(--ease),visibility 0s .28s}
+    .hs-stops li.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+    .hs-stops h2{font-size:clamp(19px,1.6vw,24px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;color:#fff}
+    .hs-stops h2 a{color:inherit;text-decoration:none}
+    .hs-stops h2 a:hover,.hs-stops h2 a:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#e8541c}
+    .hs-stops p{font-size:14px;line-height:1.4;color:#c4cdd5;margin:0}
+    .hs-hint,.hs-skip{display:none}
+    .hsv .hs-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:opacity .4s;pointer-events:none}
+    .hs-hint i{width:1px;height:30px;background:linear-gradient(#fff,transparent);animation:hsdrop 1.6s infinite}
     @keyframes hsdrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-    @media (max-width:760px){
-      .hs-shade{background:linear-gradient(0deg,rgba(8,16,25,.97) 0%,rgba(8,16,25,.88) 34%,rgba(8,16,25,0) 60%)}
-      .hs-c{left:0;right:0;top:auto;bottom:0;width:auto;padding:0 20px calc(30px + env(safe-area-inset-bottom,0px));transform:translateY(14px)}
-      .hs-c.on{transform:none}
-      .hs-c h1,.hs-c h2{font-size:clamp(32px,9vw,40px);margin-bottom:12px}
-      .hs-urg{display:none}
+    .hsv .hs-skip{position:absolute;right:var(--hsx);bottom:18px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(8,16,25,.78);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+    .hs-skip:hover{background:#081019}
+    .hs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+    @media (max-width:760px),(max-aspect-ratio:1/1){
+      .hsv .hs{height:160vh;height:160svh}
+      .hs-shade{background:linear-gradient(0deg,rgba(8,16,25,.97) 0%,rgba(8,16,25,.88) 38%,rgba(8,16,25,0) 66%)}
+      .hs-c,.hsv .hs-c,.hsv .hs.fin .hs-c{left:0;right:0;top:auto;bottom:0;width:auto;padding:0 20px calc(30px + env(safe-area-inset-bottom,0px));transform:none}
+      .hs-c h1{font-size:clamp(32px,9vw,52px);margin-bottom:12px}
+      .hs-k{margin-bottom:10px;font-size:12px;letter-spacing:.06em}
+      .hs-c p.hs-lead{font-size:16px;margin-bottom:12px}
+      .hs-facts{gap:4px 16px;font-size:14px;margin-bottom:16px}
       .hs-cta{gap:8px}
-      .hs-cta .btn{padding-left:16px;padding-right:16px;font-size:15px}
-      .hs-k{margin-bottom:10px}
-      .hs-c p{font-size:16px;margin-bottom:16px}
-      .hs-bar{top:86px;transform:none;flex-direction:row;right:auto;left:20px;gap:6px}
-      .hs-bar span{font-size:0;gap:0}
-      .hs-bar span::after{width:22px;height:4px}
-      .hs-bar span.on::after{width:38px}
-      .hs-hint{display:none}
+      .hs-cta .btn{flex:1 1 auto;justify-content:center;padding-left:16px;padding-right:16px;font-size:15px}
+      .hs-urg{display:none}
+      .hs-stops li{left:20px;right:20px;max-width:none;bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+      .hsv .hs-skip{right:20px}
+      .hsv .hs.fin .hs-skip{display:none}
+      .hsv .hs-hint{left:20px;transform:none;flex-direction:row;bottom:30px}
+      .hs-hint i{width:1px;height:20px}
     }
-    @media (prefers-reduced-motion:reduce){.hs-hint i{animation:none}}
   </style>
+  <script>(function(){var c=navigator.connection||{};if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!c.saveData&&!/(^|-)2g$|^3g$/.test(c.effectiveType||''))document.documentElement.classList.add('hsv');var t=document.querySelector('header.top');if(t)document.documentElement.style.setProperty('--hh',t.offsetHeight+'px');})();</script>
   <section class="hs" id="inicio" aria-label="Power Plus Instal·lacions, de la planta baja al tejado">
     <div class="hs-pin">
-      <div class="hs-l" data-k="1.06"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada/exterior-m.webp"><img src="img/portada/exterior-d.webp" alt="Bloque de pisos al anochecer en Sant Andreu de la Barca" fetchpriority="high" decoding="async"></picture></div>
-      <div class="hs-l"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada/aerotermia-m.webp"><img src="img/portada/aerotermia-d.webp" alt="Sala técnica con aerotermia y depósitos de agua caliente" decoding="async"></picture></div>
-      <div class="hs-l"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada/electricidad-m.webp"><img src="img/portada/electricidad-d.webp" alt="Cuadro eléctrico nuevo con el cableado ordenado" decoding="async"></picture></div>
-      <div class="hs-l"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada/fontaneria-m.webp"><img src="img/portada/fontaneria-d.webp" alt="Baño reformado con ducha de obra y mueble suspendido" decoding="async"></picture></div>
-      <div class="hs-l"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada/calefaccion-m.webp"><img src="img/portada/calefaccion-d.webp" alt="Caldera de condensación instalada entre los muebles de la cocina" decoding="async"></picture></div>
-      <div class="hs-l"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada/cubierta-m.webp"><img src="img/portada/cubierta-d.webp" alt="Placas solares y máquinas de aire acondicionado en la cubierta" decoding="async"></picture></div>
-      <div class="hs-l" data-end="1"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada/exterior-m.webp"><img src="img/portada/exterior-d.webp" alt="" decoding="async"></picture></div>
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="img/portada/poster-m.jpg" width="1080" height="1920"><img src="img/portada/poster-d.jpg" width="1920" height="1080" alt="Bloque de pisos al anochecer en Sant Andreu de la Barca" fetchpriority="high" decoding="async"></picture>
+      <video class="hs-v" id="hsVideo" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <p class="hs-sr">Recorrido por el edificio: placas solares y máquinas de aire acondicionado en la cubierta; sala técnica con aerotermia y depósitos de agua caliente; cuadro eléctrico nuevo con el cableado ordenado; caldera de condensación instalada entre los muebles de la cocina; baño reformado con ducha de obra y mueble suspendido.</p>
       <div class="hs-shade"></div>
 
-      <div class="hs-c on">
-        <p class="hs-k">Power Plus Instal·lacions</p>
+      <div class="hs-c">
+        <p class="hs-k">De la planta baja al tejado, un solo equipo</p>
         <h1>Electricidad, clima y energía solar en Cataluña<i>.</i></h1>
-        <p>Instalaciones para viviendas, empresas e instituciones, desde una vivienda hasta un edificio completo.</p>
+        <p class="hs-lead">Instalaciones para viviendas, empresas e instituciones, desde una vivienda hasta un edificio completo.</p>
+        <div class="hs-facts"><span><b>+15</b> años</span><span><b>+500</b> instalaciones</span><span><b>24–72 h</b> presupuesto</span></div>
         <div class="hs-cta">
-          <a class="btn" href="#contacto">Pide presupuesto gratis <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-or" href="#contacto">Pide presupuesto gratis <svg class="ic"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="tel:+34934299220"><svg class="ic"><use href="#i-phone"/></svg>93 429 92 20</a>
         </div>
         <p class="hs-urg">¿Una urgencia? Llama al teléfono de Urgencias Power Plus: <a href="tel:+34699129463">699 129 463</a></p>
       </div>
-      <div class="hs-c">
-        <p class="hs-k"><b>PB</b>Planta baja</p>
-        <h2>Aerotermia y sala técnica</h2>
-        <p>Calefacción eficiente con instalación hidráulica completa: depósitos, bomba de calor y conexionado.</p>
-        <a class="hs-go" href="/servicios/aerotermia/">Ver aerotermia <svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="hs-c">
-        <p class="hs-k"><b>1.ª</b>Primera planta</p>
-        <h2>Electricidad</h2>
-        <p>Obra nueva, reformas, cuadros eléctricos y boletines.</p>
-        <a class="hs-go" href="/servicios/electricista/">Ver electricidad <svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="hs-c">
-        <p class="hs-k"><b>2.ª</b>Segunda planta</p>
-        <h2>Fontanería</h2>
-        <p>Instalaciones, reparaciones y reformas de baños y cocinas.</p>
-        <a class="hs-go" href="/servicios/fontaneria/">Ver fontanería <svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="hs-c">
-        <p class="hs-k"><b>3.ª</b>Tercera planta</p>
-        <h2>Calefacción y calderas</h2>
-        <p>Calderas de condensación, radiadores y suelo radiante.</p>
-        <a class="hs-go" href="/servicios/calefaccion-calderas/">Ver calefacción <svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="hs-c">
-        <p class="hs-k"><b>▲</b>Cubierta</p>
-        <h2>Placas solares y aire acondicionado</h2>
-        <p>Autoconsumo para viviendas y empresas, con legalización, y climatización con splits y conductos.</p>
-        <a class="hs-go" href="/servicios/placas-solares/">Ver placas solares <svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="hs-c">
-        <p class="hs-k">Power Plus Instal·lacions</p>
-        <h2>De la planta baja al tejado, un solo equipo.</h2>
-        <div class="hs-facts"><span><b>+15</b> años</span><span><b>+500</b> instalaciones</span><span><b>24–72 h</b> presupuesto</span><span>Toda Cataluña</span></div>
-        <div class="hs-cta"><a class="btn" href="#contacto">Pide presupuesto gratis <svg class="ic"><use href="#i-arrow"/></svg></a></div>
-      </div>
 
-      <div class="hs-bar" aria-hidden="true"><span>PB</span><span>1.ª</span><span>2.ª</span><span>3.ª</span><span>Cubierta</span></div>
+      <ul class="hs-stops">
+        <li><h2><a href="/servicios/placas-solares/">Placas solares y aire acondicionado</a></h2><p>Autoconsumo para viviendas y empresas, con legalización, y climatización con splits y conductos.</p></li>
+        <li><h2><a href="/servicios/aerotermia/">Aerotermia</a></h2><p>Calefacción eficiente con instalación hidráulica completa: depósitos, bomba de calor y conexionado.</p></li>
+        <li><h2><a href="/servicios/electricista/">Electricidad</a></h2><p>Obra nueva, reformas, cuadros eléctricos y boletines.</p></li>
+        <li><h2><a href="/servicios/calefaccion-calderas/">Calefacción y calderas</a></h2><p>Calderas de condensación, radiadores y suelo radiante.</p></li>
+        <li><h2><a href="/servicios/fontaneria/">Fontanería</a></h2><p>Instalaciones, reparaciones y reformas de baños y cocinas.</p></li>
+      </ul>
+
       <div class="hs-hint" aria-hidden="true">Desliza<i></i></div>
+      <a class="hs-skip" href="#servicios">Saltar</a>
     </div>
   </section>
 
@@ -1240,32 +1220,47 @@ document.getElementById('again').addEventListener('click',function(){
 })();
 
 
-// Portada: recorrido del edificio con el scroll
+// Portada: el vídeo del edificio avanza con el scroll
 (function(){
   var box=document.querySelector('.hs'); if(!box) return;
-  var hd=document.querySelector("header.top"); function hh(){ if(hd) document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px"); } hh(); addEventListener("resize",hh);
-  var layers=[].slice.call(box.querySelectorAll('.hs-l')), cards=[].slice.call(box.querySelectorAll('.hs-c')),
-      bars=[].slice.call(box.querySelectorAll('.hs-bar span')), hint=box.querySelector('.hs-hint'), N=layers.length-1, act=0;
-  function sm(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
-  function update(){
-    var span=box.offsetHeight-innerHeight, p=span>0?Math.min(1,Math.max(0,-box.getBoundingClientRect().top/span)):0, pos=p*N;
-    layers.forEach(function(l,i){
-      var d=pos-i, o=i===0?(d<=0?1:sm(1-(d-.45)/.55)):sm(1-(Math.abs(d)-.45)/.55);
-      if(i===N&&d>=0) o=1;
-      var k=1.1-.1*sm((d+1)/2), y=(-d*1.6).toFixed(2);
-      l.style.opacity=o.toFixed(3);
-      l.style.transform=o>0?'scale('+k.toFixed(4)+') translateY('+y+'%)':'';
-      if(i===0||i===N){ var b=i===0?.62+.38*sm(pos/.6):1.08; l.style.filter='brightness('+b.toFixed(3)+')'; }
-    });
-    var a=Math.min(N,Math.round(pos));
-    if(a!==act){ cards[act].classList.remove('on'); cards[a].classList.add('on'); act=a; }
-    bars.forEach(function(b,k){ b.classList.toggle('on',a===k+1); });
-    if(hint) hint.style.opacity=pos>.15?0:1;
+  var hd=document.querySelector('header.top'); function hh(){ if(hd) document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px'); } hh(); addEventListener('resize',hh);
+  if(!document.documentElement.classList.contains('hsv')) return;
+  var v=document.getElementById('hsVideo'), stops=[].slice.call(box.querySelectorAll('.hs-stops li')), hint=box.querySelector('.hs-hint'),
+      DUR=9.85, FIN=8.45,                                                   // segundos: final del vídeo y entrada del titular
+      HOLD=[[0,.8],[1.4,2.2],[2.8,3.6],[4.2,5],[5.6,6.4],[7,7.8],[8.7,9.85]], // paradas del vídeo
+      cur=0, shown=-1, raf=0, last=0, moved=0, ready=false, started=false, act=-2;
+  function target(){ var span=box.offsetHeight-innerHeight, p=span>0?-box.getBoundingClientRect().top/span:0; return Math.min(1,Math.max(0,p/.92))*DUR; }
+  // Si el scroll se para entre dos estancias, termina de llegar a la más cercana
+  function settle(t){ for(var i=0;i<HOLD.length;i++){ if(t<HOLD[i][0]){ var a=HOLD[i-1][1], b=HOLD[i][0]; return t-a<b-t?a-.05:b+.05; } if(t<=HOLD[i][1]) return t; } return t; }
+  function paint(){
+    if(ready&&!v.seeking&&Math.abs(cur-shown)>.02){ shown=cur; v.currentTime=cur; }
+    var a=-1; if(cur>=FIN) a=9; else for(var i=0;i<5;i++) if(cur>HOLD[i+1][0]-.22&&cur<HOLD[i+1][1]+.14) a=i;
+    if(a!==act){ act=a; stops.forEach(function(s,i){ s.classList.toggle('on',i===a); }); box.classList.toggle('fin',a===9); }
+    if(hint) hint.style.opacity=cur>.3?0:1;
   }
-  var tick=false;
-  addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; update(); }); } },{passive:true});
-  addEventListener('resize',update);
-  update();
+  function loop(now){
+    var dt=Math.min(60,now-last||16), idle=now-moved>160, t=target(); last=now; if(idle) t=settle(t);
+    cur+=(t-cur)*(1-Math.exp(-dt/110)); if(Math.abs(t-cur)<.01) cur=t;
+    paint();
+    raf=(cur!==t||!idle||v.seeking||(ready&&Math.abs(cur-shown)>.02))?requestAnimationFrame(loop):0;
+  }
+  function kick(){ moved=performance.now(); if(!raf){ last=moved; raf=requestAnimationFrame(loop); } }
+  var tall=matchMedia('(max-aspect-ratio:1/1)');
+  function load(){
+    started=true; ready=false; shown=-1; v.classList.remove('on');
+    var f='img/portada/recorrido-'+(tall.matches?'m':'d'), webm=v.canPlayType('video/webm; codecs="vp9"')==='probably'&&!/^((?!chrome|android|crios).)*safari/i.test(navigator.userAgent);
+    v.src=f+(webm?'.webm':'.mp4'); v.preload='auto'; v.load();
+  }
+  function go(){ if(!started) load(); }
+  v.addEventListener('loadeddata',function(){
+    var ok=function(){ v.pause(); ready=true; v.addEventListener('seeked',function(){ v.classList.add('on'); },{once:true}); shown=-1; v.currentTime=Math.max(.01,cur); kick(); };
+    var p=v.play(); if(p&&p.then) p.then(ok,ok); else ok();                 // iOS no pinta fotogramas hasta que el vídeo arranca una vez
+  });
+  if(tall.addEventListener) tall.addEventListener('change',function(){ if(started) load(); });
+  addEventListener('scroll',function(){ if(box.getBoundingClientRect().bottom>-innerHeight||cur<DUR){ go(); kick(); } },{passive:true});
+  addEventListener('resize',kick);
+  if(document.readyState==='complete') setTimeout(go,200); else addEventListener('load',function(){ setTimeout(go,200); });
+  cur=settle(target()); paint();
 })();
 </script>
 
